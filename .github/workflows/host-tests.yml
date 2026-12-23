@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "TOOLS/virtual-secure-boot/**"
+      - "TOOLS/switch-android-preflight/**"
       - "MOBILE/**"
       - "SD_CARD/**"
       - "README.md"
@@ -24,9 +25,11 @@ jobs:
       - name: Run host-only test suite
         working-directory: TOOLS/virtual-secure-boot
         run: python -m unittest discover -v
-
       - name: Run read-only mobile receiver tests
         run: python -m unittest MOBILE.test_pc_receiver -v
+      - name: Run Switch Android SD preflight tests
+        working-directory: TOOLS/switch-android-preflight
+        run: python -m unittest -v
 
   android-debug-apk:
     runs-on: ubuntu-latest
@@ -64,7 +67,6 @@ jobs:
           path: MOBILE/android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-
   sd-card-package:
     runs-on: ubuntu-latest
     needs: android-debug-apk
@@ -86,6 +88,7 @@ jobs:
           cp MOBILE/PROTOCOL.md MOBILE/README.md package/SWITCH-ZERO/DOCUMENTS/
           cp -R TOOLS/virtual-secure-boot package/SWITCH-ZERO/HOST_TOOLS/
           cp -R TOOLS/firmware-compare package/SWITCH-ZERO/HOST_TOOLS/
+          cp -R TOOLS/switch-android-preflight package/SWITCH-ZERO/HOST_TOOLS/
           cp package/ANDROID_COMPANION/app-debug.apk package/SWITCH-ZERO/ANDROID_COMPANION/
           cat > package/SWITCH-ZERO/RESULTS/CONTENTS.txt <<'EOF'
           SWITCH-ZERO SD card bundle.
