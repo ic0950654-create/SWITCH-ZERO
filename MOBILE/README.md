@@ -1,0 +1,37 @@
+# SWITCH-ZERO Mobile Companion (초기 설계)
+
+## 목적
+Android 휴대폰을 조이콘 입력 확인 및 PC 상태 전달용 보조 화면으로 사용합니다. 이 앱은 Switch의 부팅·인증·보안 영역을 조작하지 않습니다.
+
+## 첫 버전 범위
+- Android가 인식한 외부 입력 장치 목록 표시
+- 조이콘 버튼 입력 이벤트를 화면에 표시
+- 사용자가 직접 입력한 PC 주소로 상태 JSON 전송
+- 가상 상태만 표시: `DISCONNECTED`, `CONTROLLER_SEEN`, `PC_LINKED`, `SIMULATION_ONLY`
+- 연결 대상 자동 검색, 콘솔 명령 전송, 페이로드 주입, 인증 우회 기능은 포함하지 않음
+
+## 연결 구조
+```text
+Joy-Con --Bluetooth/HID--> Android phone
+                              |
+                              | user-configured local network endpoint
+                              v
+                         PC companion
+                              |
+                              v
+                    host-only simulation tools
+
+Nintendo Switch is not controlled or modified by this app.
+```
+
+## 조이콘 호환성
+Android 버전, 제조사 Bluetooth/HID 처리, Joy-Con 모델에 따라 인식 여부와 버튼 매핑이 달라질 수 있습니다. Android의 입력 장치 API로 확인하며, 조이콘이 반드시 연결된다고 가정하지 않습니다.
+
+## PC 통신 규칙
+- 사용자가 직접 PC 주소와 포트를 입력합니다.
+- 상태 JSON만 전송합니다. 명령 실행, 파일 전송, 펌웨어 쓰기 기능은 없습니다.
+- 첫 구현은 로컬 네트워크의 테스트용 PC 수신기만 대상으로 합니다.
+- 통신 실패는 화면에 오류로 표시하며 자동 재시도 폭주를 하지 않습니다.
+
+## 상태
+설계 및 구현 기준 문서입니다. APK 빌드, 실제 휴대폰 조이콘 호환성, PC 수신기 연결은 아직 검증되지 않았습니다.
