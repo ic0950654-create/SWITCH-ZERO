@@ -1,0 +1,6 @@
+{
+  "delivery_route": "managed_installer",
+  "package_format": "zip",
+  "boot_gate_status": "unknown",
+  "artifact_integrity_status": "verified"
+}
