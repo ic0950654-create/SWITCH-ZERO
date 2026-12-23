@@ -31,3 +31,12 @@ Android 포팅 기술은 기존 Switchroot 프로젝트를 기반으로 조사�
 - Switchroot FAQ: https://wiki.switchroot.org/wiki/faq
 - Switchroot Android 10 setup: https://wiki.switchroot.org/wiki/android/android-10/10-q-setup-guide
 - Switchroot 프로젝트: https://switchroot.org/
+
+
+## 호스트 전용 설치 흐름 프로토타입
+`TOOLS/virtual-secure-boot/installer_flow.py`를 통해 가상 부팅 모델과 Android 패키지 메타데이터 검사 흐름을 연결했습니다.
+- 이 프로토타입은 Android 이미지 설치가 아니라 설치 전 점검 계획(dry-run)만 생성합니다.
+- 가상 인증 상태가 모두 통과하고 패키지의 필수 메타데이터가 있을 때만 `dry_run_ready`를 반환합니다.
+- 상태가 거부/미확인이거나 메타데이터가 불완전하면 `blocked`로 종료합니다.
+- 실제 스위치의 인증을 속이거나 BootROM/Package1 검증을 통과시키는 기능은 없습니다.
+- 호스트 단위 테스트 8개가 가져온 소스 스냅샷에서 통과했습니다. 실기기 및 GitHub Actions 검증은 아닙니다.
