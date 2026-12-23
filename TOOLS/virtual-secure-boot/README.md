@@ -79,3 +79,33 @@ python -m unittest test_secure_installer_flow.py -v
 - 합성 신원 정책은 실제 OS 서명 검증이 아니며, artifact 해시는 매니페스트와의 무결성 비교입니다.
 - 실제 Switch, USB, eMMC, SD 카드 또는 파티션에 접근하거나 쓰지 않습니다.
 - 새 통합 테스트 4개를 추가했습니다. 이 테스트 파일은 아직 실행 결과를 확인하지 않았습니다.
+
+
+## 동시 다중 경로 부하·복구 모델 (호스트 전용)
+`parallel_load_model.py`는 여러 가상 경로의 작은 합성 부하값을 동시에 평가하고, 모델 임계값 초과 및 복구 후 보안 재검사 상태를 기록합니다.
+
+```sh
+python parallel_load_model.py examples/parallel_load.json
+python -m unittest test_parallel_load_model.py -v
+```
+
+입력 예시:
+```json
+{
+  "paths": [
+    {"name": "A", "synthetic_load": 40},
+    {"name": "B", "synthetic_load": 40},
+    {"name": "C", "synthetic_load": 40}
+  ],
+  "overload_threshold": 100,
+  "post_recovery_security": "unknown"
+}
+```
+
+- 경로는 최대 8개, 각 합성 부하값은 0~100으로 제한됩니다.
+- 실제 CPU·메모리 과부하를 만들지 않습니다. 경로별 정수값만 동시에 계산합니다.
+- 과부하로 모델링된 경우 복구 단계를 기록한 뒤 보안 상태를 다시 확인합니다.
+- 재검사 결과가 `rejected` 또는 `unknown`이면 `blocked`로 처리합니다.
+- `trusted`여도 결과는 `recovered_and_revalidated`일 뿐이며 Android 설치는 계속 차단됩니다.
+- 실제 Switch, USB, eMMC, SD 카드, BootROM 또는 HOS와 통신하지 않습니다.
+- 새 테스트 7개를 추가했습니다. 저장소 테스트 파일 실행 결과는 아직 확인하지 않았습니다.
