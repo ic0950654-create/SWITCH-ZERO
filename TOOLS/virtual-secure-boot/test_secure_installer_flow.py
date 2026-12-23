@@ -1,0 +1,55 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from secure_installer_flow import build_secure_plan
+
+SCENARIO = {key: "trusted" for key in ("bootrom_model", "package1_model", "handoff_model")}
+PACKAGE = {"name": "synthetic Android", "version": "test-1", "artifact": "placeholder"}
+IDENTITY = {"display_label": "SWITCH-ZERO Test Panel",
+            "package_id": "org.switchzero.synthetic.systempanel",
+            "signer_id": "TEST-ONLY-TRUSTED-SIGNER",
+            "origin": "verified_system_partition"}
+
+class SecureInstallerFlowTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        payload = self.root / "payload.txt"
+        payload.write_text("synthetic fixture only", encoding="utf-8")
+        import hashlib
+        digest = hashlib.sha256(payload.read_bytes()).hexdigest()
+        self.manifest = self.root / "manifest.json"
+        self.manifest.write_text(json.dumps({
+            "name": "fixture", "version": "test-1",
+            "artifact_path": "payload.txt", "sha256": digest
+        }), encoding="utf-8")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_all_synthetic_checks_pass_dry_run_only(self):
+        result = build_secure_plan(SCENARIO, PACKAGE, IDENTITY, self.manifest)
+        self.assertEqual(result["status"], "dry_run_ready")
+        self.assertIn("No install", result["action"])
+
+    def test_fake_system_label_blocks(self):
+        fake = dict(IDENTITY, display_label="System Settings",
+                    package_id="com.fake.settings", signer_id="FAKE", origin="user_data")
+        result = build_secure_plan(SCENARIO, PACKAGE, fake, self.manifest)
+        self.assertEqual(result["status"], "blocked")
+
+    def test_rejected_boot_stage_blocks(self):
+        scenario = dict(SCENARIO, package1_model="rejected")
+        result = build_secure_plan(scenario, PACKAGE, IDENTITY, self.manifest)
+        self.assertEqual(result["status"], "blocked")
+
+    def test_artifact_hash_mismatch_blocks(self):
+        data = json.loads(self.manifest.read_text(encoding="utf-8"))
+        data["sha256"] = "0" * 64
+        self.manifest.write_text(json.dumps(data), encoding="utf-8")
+        result = build_secure_plan(SCENARIO, PACKAGE, IDENTITY, self.manifest)
+        self.assertEqual(result["status"], "blocked")
+
+if __name__ == "__main__":
+    unittest.main()
