@@ -79,3 +79,24 @@ PegaSwitch 등 구형 소프트웨어 진입점의 일반적인 서버/요청 �
 - NU1–NU6 통합 작업 요약: https://github.com/KriskoAdam/project-zero-switch-mariko/blob/main/reports/2026-12-13-nu-tasks/NU1-6TaskSummary.md
 - 23.6.0 정적 표면 분석: https://github.com/KriskoAdam/project-zero-switch-mariko/blob/main/reports/2026-12-13-independent-review/23.6_static_surface_triage.md
 - 23.6.0 USB 호스트 분석: https://github.com/KriskoAdam/project-zero-switch-mariko/blob/main/reports/2026-12-13-independent-review/23.6_usb_host_descriptor_audit.md
+
+## 7. 23.5.0 ↔ 23.6.0 공개 시스템 메타데이터 대조
+
+공개 FuseNCA 데이터베이스의 표에 기록된 시스템 버전 NCA 식별자와 퓨즈 수를 비교했다.
+
+| 항목 | 23.5.0 | 23.6.0 | 해석 |
+|---|---|---|---|
+| SystemVersion NCA (FAT) 식별자 | `882887ab27c1d9afadefb3760d8b3357` | `b3cd2e79edd66fbeb0470abfbe6e63c6` | 서로 다른 NCA 식별자 |
+| SystemVersion NCA (exFAT) 식별자 | `16dc2da330952377f1352832606308d6` | `6066969ccf80a9200910b6f0dfedaa92` | 서로 다른 NCA 식별자 |
+| 퓨즈 수 (Prod) | 25 | 25 | 표에 기록된 수는 동일 |
+
+주의: NCA 식별자 문자열은 SHA-256 해시라고 단정할 수 없으므로 비교기 manifest의 `version` 필드에만 기록했고 `sha256`은 null로 두었다. 퓨즈 수는 펌웨어 구성요소의 코드 변경 여부를 알려주지 않는다.
+
+외부 PROJECT ZERO 인벤토리 요약은 두 버전 각각 238개 NCA, 전체 크기 차이 +35,328바이트라고 보고한다. 그러나 이는 집계 수치이며 파일별 변경 목록이 아니다. 따라서 현재 확인 가능한 것은 시스템 버전 NCA 식별자 차이와 퓨즈 수의 동일성뿐이고, 세부 시스템 모듈 변경은 원본별 provenance가 확인된 manifest가 추가로 있어야 비교할 수 있다.
+
+SWITCH-ZERO 비교기용 공개 메타데이터 예제:
+- `TOOLS/firmware-compare/examples/hos-23.5.0-public.json`
+- `TOOLS/firmware-compare/examples/hos-23.6.0-public.json`
+
+이 예제들은 공개 데이터베이스 항목만 기록한다. 실제 펌웨어 바이너리 해시, 파일별 NCA 목록, 코드 차이 또는 취약점 판정을 포함하지 않는다.
+
