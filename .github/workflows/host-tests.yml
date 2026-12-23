@@ -1,0 +1,22 @@
+name: Host-only Python tests
+
+on:
+  push:
+    paths:
+      - "TOOLS/virtual-secure-boot/**"
+      - ".github/workflows/host-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  virtual-secure-boot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run host-only test suite
+        working-directory: TOOLS/virtual-secure-boot
+        run: python -m unittest discover -v
