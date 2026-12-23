@@ -21,6 +21,8 @@ Mariko 기반 V2는 초기 Erista V1과 부팅 보안 및 RCM 취약점 상태�
 이 저장소는 검증되지 않은 취약점이나 부팅 방법이 존재한다고 가정하지 않습니다. 보안 우회용 익스플로잇 코드, 무단 접근 또는 보호 기능 무력화 절차를 배포하지 않고, 공개 자료 분석과 안전한 호환성 연구에 집중합니다.
 
 ## 문서
+- [휴대폰 보조 제어기 설계](MOBILE/README.md)
+- [휴대폰-PC 상태 프로토콜](MOBILE/PROTOCOL.md)
 - [펌웨어 메타데이터 비교 도구](TOOLS/firmware-compare/README.md)
 - [구형 코드 단계별 재사용 계획](RESEARCH/LEGACY_PORTING_PLAN.md)
 - [로컬 HTTP 진단기](TOOLS/legacy-diagnostic/README.md)
