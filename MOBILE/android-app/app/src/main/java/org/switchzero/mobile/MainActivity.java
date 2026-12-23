@@ -15,6 +15,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import org.json.JSONObject;
 import java.io.OutputStream;
+import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
@@ -126,7 +128,33 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
                 connection.setFixedLengthStreamingMode(body.length);
                 try (OutputStream out = connection.getOutputStream()) { out.write(body); }
                 final int code = connection.getResponseCode();
-                runOnUiThread(() -> status.setText("전송 결과: HTTP " + code + " (가상 상태만 전송)"));
+                InputStream responseStream = (code >= 200 && code < 300)
+                        ? connection.getInputStream() : connection.getErrorStream();
+                ByteArrayOutputStream responseBytes = new ByteArrayOutputStream();
+                if (responseStream != null) {
+                    byte[] buffer = new byte[1024];
+                    int count;
+                    while ((count = responseStream.read(buffer)) != -1) responseBytes.write(buffer, 0, count);
+                    responseStream.close();
+                }
+                final String responseText = responseBytes.toString("UTF-8");
+                String routeSummary = "경로 비교 결과: PC에서 아직 제공하지 않음";
+                try {
+                    JSONObject reply = new JSONObject(responseText);
+                    JSONObject comparison = reply.optJSONObject("alternate_route_comparison");
+                    if (comparison != null) {
+                        JSONObject routes = comparison.optJSONObject("routes");
+                        if (routes != null) {
+                            JSONObject direct = routes.optJSONObject("direct_file");
+                            JSONObject managed = routes.optJSONObject("managed_installer");
+                            routeSummary = "경로 비교: " + comparison.optString("status", "unknown")
+                                    + " / 일반 파일: " + (direct == null ? "unknown" : direct.optString("status", "unknown"))
+                                    + " / 설치 관리자: " + (managed == null ? "unknown" : managed.optString("status", "unknown"));
+                        }
+                    }
+                } catch (Exception ignored) { }
+                final String display = "전송 결과: HTTP " + code + " (가상 상태만 전송)\\n" + routeSummary;
+                runOnUiThread(() -> status.setText(display));
             } catch (Exception e) {
                 runOnUiThread(() -> status.setText("전송 실패: " + e.getClass().getSimpleName()));
             } finally {
