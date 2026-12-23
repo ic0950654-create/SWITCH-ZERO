@@ -11,9 +11,11 @@
 - [x] RCM 진입 모드와 fusee-gelee 취약점의 차이 확인
 - [x] Mariko BootROM에서 기존 RCM 취약점이 적용되지 않는다는 공개 자료 확인
 - [x] Switchroot Android의 Mariko 지원 및 모드칩 전제조건 확인
+- [x] 23.6.0 BootImagePackage 내부 Kernel/FS/Loader/PM 변경 기록
 - [ ] Android 버전별 커널·드라이버 구성요소 상세 목록화
 
 ## 2단계 — 가능성 평가
+- [ ] BootROM, BCT, package1, package2의 역할과 경계 정리
 - [ ] 모드칩 없는 순정 V2 부팅에 대해 독립적으로 재현된 공개 방법이 있는지 추가 확인
 - [ ] 펌웨어 23.6.0의 공식 변경 내역과 부팅 보안 관련 자료 확인
 - [ ] 확인된 사실·미확인 가설·제약조건 최종 구분
