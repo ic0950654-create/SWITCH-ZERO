@@ -14,6 +14,7 @@
 - [x] 23.6.0 BootImagePackage 내부 Kernel/FS/Loader/PM 변경 기록
 - [x] BootROM, BCT, Package1, Package2의 역할을 공개 문서 기준으로 정리
 - [x] Mariko HOS 23.0.1 대상 독립 공개 연구의 현황 확인
+- [x] RCMloader·PC 페이로드 주입기·RCM Jig·UDPIH 등 USB 기반 장치/방식 비교
 - [ ] Android 버전별 커널·드라이버 구성요소 상세 목록화
 
 ## 2단계 — 가능성 평가
