@@ -58,3 +58,11 @@ python -m unittest MOBILE.test_pc_receiver -v
 ```
 
 이 테스트는 127.0.0.1 내부에서만 HTTP 요청을 보내며 실제 휴대폰이나 Switch에는 연결하지 않습니다.
+
+
+## GitHub Actions APK 빌드
+- `.github/workflows/host-tests.yml`의 `android-debug-apk` 작업이 Ubuntu 호스트에서 Java 17, Gradle 8.9, Android SDK platform 35/build-tools 35.0.0으로 디버그 APK를 빌드합니다.
+- Android SDK 패키지는 호스트 이미지의 `ANDROID_HOME` 아래 `sdkmanager`로 설치합니다.
+- 빌드 성공 시 Actions 실행 페이지의 Artifacts에서 `SWITCH-ZERO-Mobile-debug`를 받을 수 있습니다.
+- 이 파일을 추가했다고 APK 빌드 성공이나 휴대폰 실기기 검증이 완료된 것은 아닙니다. 성공한 실행과 산출물을 별도로 확인해야 합니다.
+- 생성되는 APK는 테스트용 debug APK이며 정식 배포용 서명 APK가 아닙니다.
