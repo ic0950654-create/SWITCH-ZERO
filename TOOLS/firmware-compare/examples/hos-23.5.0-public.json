@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "firmware_version": "23.5.0",
+  "evidence_class": "public_source",
+  "source": "https://github.com/sthetix/FuseNCA",
+  "note": "Public database metadata only; NCA identifiers are not SHA-256 values.",
+  "components": [
+    {
+      "name": "system_version_nca_fat",
+      "version": "882887ab27c1d9afadefb3760d8b3357",
+      "sha256": null
+    },
+    {
+      "name": "system_version_nca_exfat",
+      "version": "16dc2da330952377f1352832606308d6",
+      "sha256": null
+    },
+    {
+      "name": "anti_downgrade_fuse_count",
+      "version": "25",
+      "sha256": null
+    }
+  ]
+}
