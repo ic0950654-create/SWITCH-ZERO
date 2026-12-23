@@ -55,7 +55,7 @@
 - [x] PC 수신기가 선택적 경로 비교 dry-run 요약을 휴대폰에 반환하도록 연결 (APK/실기기 통신 테스트 미실행)
 - [x] PC 수신기 loopback 단위 테스트 3개 추가 및 GitHub Actions 실행 성공 (Run #11)
 - [ ] 실제 휴대폰에서 조이콘 호환성 확인 (콘솔 연결 없이; 사용 가능할 때 진행)
-- [x] Android debug APK용 GitHub Actions 빌드 작업 추가 (첫 시도는 SDK 설정 단계에서 실패; SDK 패키지 직접 설치 방식으로 수정, 재실행 결과 대기)
+- [x] Android debug APK용 GitHub Actions 빌드 작업 추가 (첫 시도는 SDK 설정 단계에서 실패; SDK 패키지 직접 설치 방식으로 수정; 라이선스 승인 후 yes 파이프의 SIGPIPE가 실패로 잡히는 문제를 확인해 수정, 재실행 결과 대기)
 
 ## 진행 원칙
 - Android 포팅과 부팅 진입 연구는 별도 트랙으로 관리합니다.
