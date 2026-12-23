@@ -123,3 +123,19 @@ python -m unittest test_secure_installer_flow.py -v
 - 이 진단을 포함한 실행은 Android 설치를 승인하지 않고 `blocked`로 끝납니다.
 - 복구 후 가상 상태가 `trusted`여도 실제 기기의 인증이나 설치 가능성을 뜻하지 않습니다.
 - 통합 테스트 2개를 추가했으며, 저장소 테스트 실행 결과는 아직 확인하지 않았습니다.
+
+
+## 대체 패키지 경로 비교 모델 (호스트 전용)
+`package_route_model.py`는 일반 파일 전달과 별도 설치 관리자 경로를 합성 입력으로 비교합니다.
+
+```sh
+python package_route_model.py examples/alternate_route.json
+python -m unittest test_package_route_model.py -v
+```
+
+- 허용된 가상 경로는 `direct_file`, `managed_installer`입니다.
+- 패키지 형식과 artifact 무결성 상태, 가상 부팅 게이트 상태를 각각 검사합니다.
+- 설치 관리자나 파일 형식을 바꾸어도 BootROM·서명 검증·하드웨어 보안을 건너뛸 수 없으며, 부팅 게이트가 `unknown` 또는 `rejected`이면 차단합니다.
+- `dry_run_ready`는 호스트 전용 모델 결과일 뿐 실제 Switch 설치 가능성을 뜻하지 않습니다.
+- 실제 파일 실행·압축 해제·설치·USB·eMMC·콘솔 접근은 수행하지 않습니다.
+- 새 테스트 8개를 추가했습니다. 저장소 테스트 실행 및 GitHub Actions 결과는 아직 확인하지 않았습니다.
