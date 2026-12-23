@@ -5,6 +5,9 @@ on:
     paths:
       - "TOOLS/virtual-secure-boot/**"
       - "MOBILE/**"
+      - "SD_CARD/**"
+      - "README.md"
+      - "ROADMAP.md"
       - ".github/workflows/host-tests.yml"
   workflow_dispatch:
 
@@ -59,4 +62,42 @@ jobs:
         with:
           name: SWITCH-ZERO-Mobile-debug
           path: MOBILE/android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+
+  sd-card-package:
+    runs-on: ubuntu-latest
+    needs: android-debug-apk
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Download Android companion APK
+        uses: actions/download-artifact@v4
+        with:
+          name: SWITCH-ZERO-Mobile-debug
+          path: package/ANDROID_COMPANION
+      - name: Assemble SD card folder
+        shell: bash
+        run: |
+          mkdir -p package/SWITCH-ZERO/{DOCUMENTS,ANDROID_COMPANION,HOST_TOOLS,RESULTS}
+          cp SD_CARD/README_SD_KO.md package/SWITCH-ZERO/
+          cp SD_CARD/manifest.json package/SWITCH-ZERO/
+          cp README.md ROADMAP.md package/SWITCH-ZERO/DOCUMENTS/
+          cp MOBILE/PROTOCOL.md MOBILE/README.md package/SWITCH-ZERO/DOCUMENTS/
+          cp -R TOOLS/virtual-secure-boot package/SWITCH-ZERO/HOST_TOOLS/
+          cp -R TOOLS/firmware-compare package/SWITCH-ZERO/HOST_TOOLS/
+          cp package/ANDROID_COMPANION/app-debug.apk package/SWITCH-ZERO/ANDROID_COMPANION/
+          cat > package/SWITCH-ZERO/RESULTS/CONTENTS.txt <<'EOF'
+          SWITCH-ZERO SD card bundle.
+          Android APK is for Android phones only, not Nintendo Switch.
+          HOST_TOOLS are host-PC tools, not Switch executables.
+          This bundle does not enable booting a stock Nintendo Switch V2.
+          EOF
+          cd package
+          zip -r SWITCH-ZERO-SD-CARD.zip SWITCH-ZERO
+      - name: Upload SD card ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: SWITCH-ZERO-SD-CARD
+          path: package/SWITCH-ZERO-SD-CARD.zip
           if-no-files-found: error
