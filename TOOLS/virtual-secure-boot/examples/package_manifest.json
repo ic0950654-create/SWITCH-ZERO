@@ -2,5 +2,5 @@
   "name": "SWITCH-ZERO synthetic Android fixture",
   "version": "test-1",
   "artifact_path": "sample_android_payload.txt",
-  "sha256": "REPLACE_WITH_SHA256_OF_SAMPLE_FILE"
+  "sha256": "d456bf5a20343ed49f773bff1d577543dfcc3915f6479bb20ecce3f472d0666e"
 }
