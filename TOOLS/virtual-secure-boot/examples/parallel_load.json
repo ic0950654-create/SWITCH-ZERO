@@ -1,0 +1,18 @@
+{
+  "paths": [
+    {
+      "name": "A",
+      "synthetic_load": 40
+    },
+    {
+      "name": "B",
+      "synthetic_load": 40
+    },
+    {
+      "name": "C",
+      "synthetic_load": 40
+    }
+  ],
+  "overload_threshold": 100,
+  "post_recovery_security": "unknown"
+}
