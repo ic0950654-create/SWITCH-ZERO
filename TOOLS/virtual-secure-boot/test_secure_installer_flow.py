@@ -51,5 +51,26 @@ class SecureInstallerFlowTests(unittest.TestCase):
         result = build_secure_plan(SCENARIO, PACKAGE, IDENTITY, self.manifest)
         self.assertEqual(result["status"], "blocked")
 
+    def test_parallel_load_model_is_attached_but_never_authorizes_install(self):
+        load = {
+            "paths": [{"name": "A", "synthetic_load": 80},
+                      {"name": "B", "synthetic_load": 80},
+                      {"name": "C", "synthetic_load": 80}],
+            "overload_threshold": 100,
+            "post_recovery_security": "trusted",
+        }
+        result = build_secure_plan(SCENARIO, PACKAGE, IDENTITY, self.manifest, load)
+        self.assertEqual(result["parallel_load_result"]["load_status"], "simulated_overload")
+        self.assertEqual(result["parallel_load_result"]["final_status"], "recovered_and_revalidated")
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(result["parallel_load_result"]["android_installer"], "blocked")
+
+    def test_unknown_recovery_state_blocks_combined_flow(self):
+        load = {"paths": [{"name": "A", "synthetic_load": 20}],
+                "post_recovery_security": "unknown"}
+        result = build_secure_plan(SCENARIO, PACKAGE, IDENTITY, self.manifest, load)
+        self.assertEqual(result["parallel_load_result"]["final_status"], "security_recheck_blocked")
+        self.assertEqual(result["status"], "blocked")
+
 if __name__ == "__main__":
     unittest.main()
