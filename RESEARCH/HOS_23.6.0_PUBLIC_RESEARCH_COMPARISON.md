@@ -100,3 +100,42 @@ SWITCH-ZERO 비교기용 공개 메타데이터 예제:
 
 이 예제들은 공개 데이터베이스 항목만 기록한다. 실제 펌웨어 바이너리 해시, 파일별 NCA 목록, 코드 차이 또는 취약점 판정을 포함하지 않는다.
 
+
+## 8. Switchbrew 23.5.0 ↔ 23.6.0 릴리스 차이 대조
+
+Switchbrew의 공개 버전별 변경 기록을 기준으로 시스템 구성요소의 변경 범위를 정리했다. 이는 공개 변경 로그의 요약이며, 모든 바이너리의 독립 해시 비교는 아니다.
+
+| 영역 | 23.5.0 공개 기록 | 23.6.0 공개 기록 | 현재 해석 |
+|---|---|---|---|
+| Kernel | 23.5.0 페이지에서 주요 Kernel 변경은 별도 기재되지 않음 | KSession에 named-port 연결 추적 필드 추가. 특정 세션에서 서버 요청/응답 시 copy/move handle 폐기 | 손상된 프로세스가 sm handle을 누출시키는 경로를 제한하는 보안 강화로 설명됨 |
+| FS | 취약점 수정 1건 기록 | Path/FspPath 계열 명령에서 처음 0x300바이트 내 NUL 종료 확인, fsp-srv SetCurrentProcess 1회 제한 및 초기화 여부 확인 추가 | 경로 입력 검증 및 서비스 객체 초기화 순서 강화 |
+| Loader / pm | Loader anti-downgrade 목록 변경 등 | fsp-ldr 및 fsp-pr 초기화에서 SetCurrentProcess를 서비스 객체 생성 시 한 번만 호출하도록 변경 | FS 서비스 초기화 규칙과 맞춘 변경 |
+| USB | HidGamepad JSON 중심 변경 | Switchbrew 23.6.0 변경 요약에는 USB sysmodule 변경이 별도로 기재되지 않음 | USB 전체가 동일하다는 뜻은 아님. 선택한 23.6.0 USB descriptor parser 정적 감사는 취약점 미확인 |
+| BrowserDll / WebKit | 23.5.0 BrowserDll 비교 보고서는 23.0.0→23.5.0에서 1,574개 중 18개 파일 변경을 기록 | BrowserDll buildinfo 및 webkit_wkc NRO가 업데이트됨 | 23.5.0→23.6.0 파일별 변경 목록/해시는 아직 완성되지 않음 |
+| SSL / ERPT | 23.5.0 변경 목록에 이번 조사 범위의 직접 비교 정보 없음 | ssl 및 erpt sysmodule 업데이트 | 바이너리별 diff 및 보안 영향은 미확인 |
+| systemWeb / openWeb / LibAppletOff | 이번 대조에서 세부 변경 근거 미확보 | 관련 Applet 및 SystemData가 업데이트됨 | 변경 파일과 동작 영향은 추가 조사 필요 |
+| BootImagePackage | BCT/Package1/Package2 및 관련 KIP 갱신 기록 | Package2, Kernel, FS, Loader, pm 갱신 | 부팅 구성요소 변경이지만 무모드칩 진입 가능성의 증거는 아님 |
+
+### 8.1 BrowserDll 비교 기준과 한계
+
+PROJECT ZERO의 2026-12-04 BrowserDll 보고서는 HOS 23.0.0과 23.5.0의 BrowserDll 추출 파일 1,574개를 비교해 18개 변경, 추가 0개, 삭제 0개, 동일 1,556개라고 기록한다. 이 보고서는 NetFront/WebKit 구성요소와 인증서 차단목록, 미디어 컨트롤 및 UI 리소스 변경을 분류했지만, 확인된 취약점이나 exploit은 없다고 명시한다.
+
+PROJECT ZERO의 23.6.0 정적 표면 검토는 BrowserDll 내 `webkit_wkc.nro`에 대해 다음 SHA-256을 기록한다.
+- 23.5.0: `fb7d856a36a3958ed11b6d64995922895490df34c9da7254a4ddd1e586b13892`
+- 23.6.0: `40cd225a745a5c05d1e36520d8d25aa367362c944dc6efae8fc84088d39a40f3`
+
+따라서 이 특정 BrowserDll 하위 바이너리는 서로 다른 바이트임이 확인된다. 그러나 두 해시만으로 함수별 변경점이나 보안 수정 여부를 단정할 수 없다. 선택된 HTTP 파서 경로에 대한 23.5.0/23.6.0 정적 비교에서는 해당 루프의 길이 경계 검사가 확인됐으며, 새 취약점은 보고되지 않았다.
+
+### 8.2 증거 수준
+
+- **공개 변경 기록:** Switchbrew 버전별 페이지에 적힌 변경 요약.
+- **외부 정적 분석:** PROJECT ZERO 보고서에 기록된 특정 추출 바이너리의 해시와 정적 코드 관찰.
+- **미확인:** 원본 펌웨어 전체에 대한 독립 추출·해시 재계산, 전체 파일별 23.5.0↔23.6.0 diff, 실제 콘솔 런타임 검증, 보안 취약점의 재현.
+
+### 8.3 참고 자료
+
+- Switchbrew 23.5.0: https://www.switchbrew.org/wiki/23.5.0
+- Switchbrew 23.6.0: https://switchbrew.org/wiki/23.6.0
+- PROJECT ZERO BrowserDll 23.0.0↔23.5.0: https://github.com/KriskoAdam/project-zero-switch-mariko/blob/main/reports/2026-12-04-browserdll-progress-report.md
+- PROJECT ZERO 23.6.0 정적 표면 분석: https://github.com/KriskoAdam/project-zero-switch-mariko/blob/main/reports/2026-12-13-independent-review/23.6_static_surface_triage.md
+
