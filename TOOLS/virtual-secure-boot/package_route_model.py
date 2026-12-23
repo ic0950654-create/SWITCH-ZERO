@@ -55,3 +55,21 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def compare_routes(package_format, boot_gate_status, artifact_integrity_status):
+    """Compare both supported delivery routes using the same upstream gates."""
+    results = {}
+    for route in sorted(ALLOWED_ROUTES):
+        results[route] = evaluate({
+            "delivery_route": route,
+            "package_format": package_format,
+            "boot_gate_status": boot_gate_status,
+            "artifact_integrity_status": artifact_integrity_status,
+        })
+    ready = all(item["status"] == "dry_run_ready" for item in results.values())
+    return {
+        "status": "comparison_complete" if ready else "blocked",
+        "routes": results,
+        "note": "Comparison only. A delivery route does not bypass boot authentication or install anything.",
+    }
