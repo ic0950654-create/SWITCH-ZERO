@@ -109,3 +109,17 @@ python -m unittest test_parallel_load_model.py -v
 - `trusted`여도 결과는 `recovered_and_revalidated`일 뿐이며 Android 설치는 계속 차단됩니다.
 - 실제 Switch, USB, eMMC, SD 카드, BootROM 또는 HOS와 통신하지 않습니다.
 - 새 테스트 7개를 추가했습니다. 저장소 테스트 파일 실행 결과는 아직 확인하지 않았습니다.
+
+
+## 통합 설치 흐름 연결
+선택적 다중 경로 부하 시나리오를 통합 dry-run 흐름에 전달할 수 있습니다.
+
+```sh
+python secure_installer_flow.py examples/success.json examples/android_package.json examples/synthetic_trusted_app.json examples/package_manifest.json examples/parallel_load.json
+python -m unittest test_secure_installer_flow.py -v
+```
+
+- 다중 경로 모델 결과는 진단 정보로만 포함됩니다.
+- 이 진단을 포함한 실행은 Android 설치를 승인하지 않고 `blocked`로 끝납니다.
+- 복구 후 가상 상태가 `trusted`여도 실제 기기의 인증이나 설치 가능성을 뜻하지 않습니다.
+- 통합 테스트 2개를 추가했으며, 저장소 테스트 실행 결과는 아직 확인하지 않았습니다.
