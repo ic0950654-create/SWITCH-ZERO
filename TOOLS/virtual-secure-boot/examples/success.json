@@ -1,0 +1,5 @@
+{
+  "bootrom_model": "trusted",
+  "package1_model": "trusted",
+  "handoff_model": "trusted"
+}
