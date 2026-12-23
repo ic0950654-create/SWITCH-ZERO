@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "firmware_version": "DEMO-B",
+  "evidence_class": "synthetic",
+  "components": [
+    {
+      "name": "browser-module",
+      "version": "2",
+      "sha256": null
+    },
+    {
+      "name": "system-module",
+      "version": "2",
+      "sha256": null
+    },
+    {
+      "name": "new-module",
+      "version": "1",
+      "sha256": null
+    }
+  ]
+}
