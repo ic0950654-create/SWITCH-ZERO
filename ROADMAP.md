@@ -16,6 +16,7 @@
 - [x] Mariko HOS 23.0.1 대상 독립 공개 연구의 현황 확인
 - [x] RCMloader·PC 페이로드 주입기·RCM Jig·UDPIH 등 USB 기반 장치/방식 비교
 - [x] PegaSwitch·Deja Vu/Caffeine·Fusée Gelée 등 소프트웨어 진입 방식의 공개 소스/구조 분석
+- [x] 구형 진입 코드에서 재사용 가능한 일반 구성요소와 Mariko 이식 한계를 분리한 단계별 포팅 계획 작성
 - [ ] Android 버전별 커널·드라이버 구성요소 상세 목록화
 
 ## 2단계 — 가능성 평가
