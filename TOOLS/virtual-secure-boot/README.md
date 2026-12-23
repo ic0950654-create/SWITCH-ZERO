@@ -20,7 +20,17 @@ Python 3 환경에서:
 ```sh
 python simulator.py examples/success.json
 python simulator.py examples/rejected.json
+python installer_flow.py examples/success.json examples/android_package.json
 python -m unittest -v
 ```
 
 성공 시나리오도 실제 콘솔 인증을 통과했다는 뜻이 아닙니다. 모델의 상태 전이만 검증합니다.
+
+## Android 설치 흐름 연결
+`installer_flow.py`는 가상 부팅 결과와 Android 패키지 메타데이터를 함께 확인해 설치 계획만 출력합니다.
+- 성공 결과는 `dry_run_ready`이며 실제 설치·복사·파티션 변경은 하지 않습니다.
+- 거부/미확인 인증 단계 또는 누락된 패키지 정보가 있으면 `blocked`를 반환합니다.
+- USB, eMMC, 콘솔 또는 실제 부트 체인과 통신하지 않습니다.
+
+## 테스트 상태
+현재 저장소에서 가져온 시뮬레이터 및 통합 흐름 소스를 기준으로 호스트 테스트 8개가 통과했습니다. GitHub Actions나 실제 콘솔 테스트를 수행했다는 뜻은 아닙니다.
