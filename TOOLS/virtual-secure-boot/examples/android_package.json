@@ -1,0 +1,5 @@
+{
+  "name": "Switchroot Android test image",
+  "version": "test-only",
+  "artifact": "android-image-placeholder"
+}
