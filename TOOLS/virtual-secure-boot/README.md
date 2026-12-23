@@ -139,3 +139,16 @@ python -m unittest test_package_route_model.py -v
 - `dry_run_ready`는 호스트 전용 모델 결과일 뿐 실제 Switch 설치 가능성을 뜻하지 않습니다.
 - 실제 파일 실행·압축 해제·설치·USB·eMMC·콘솔 접근은 수행하지 않습니다.
 - 새 테스트 8개를 추가했습니다. 저장소 테스트 실행 및 GitHub Actions 결과는 아직 확인하지 않았습니다.
+
+
+## Secure Installer Flow의 대체 경로 비교 연결
+통합 흐름에 선택적 `alternate_route.json`을 추가하면 동일한 가상 부팅 게이트와 artifact 검사 결과를 사용해 `direct_file`과 `managed_installer` 두 경로를 나란히 비교합니다.
+
+```sh
+python secure_installer_flow.py examples/success.json examples/android_package.json examples/synthetic_trusted_app.json examples/package_manifest.json examples/parallel_load.json examples/alternate_route.json
+```
+
+- `alternate_route.json`은 `package_format`만 지정합니다. 부팅 신뢰 상태와 artifact 무결성 상태는 기존 통합 검사 결과에서 파생합니다.
+- 두 경로 모두 같은 부팅 및 파일 무결성 게이트를 통과해야 비교 결과가 `comparison_complete`가 됩니다.
+- 비교 결과는 호스트 전용 `dry_run_ready` 판정에만 포함되며 실제 설치, 보안 우회, USB 또는 콘솔 접근을 수행하지 않습니다.
+- 새 통합 테스트 3개를 추가했습니다. 저장소 테스트 실행 및 GitHub Actions 결과는 별도로 확인해야 합니다.
