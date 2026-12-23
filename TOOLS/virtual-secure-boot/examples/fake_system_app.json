@@ -1,0 +1,6 @@
+{
+  "display_label": "System Settings",
+  "package_id": "com.example.fake.settings",
+  "signer_id": "UNTRUSTED-TEST-SIGNER",
+  "origin": "user_data"
+}
