@@ -20,3 +20,6 @@ jobs:
       - name: Run host-only test suite
         working-directory: TOOLS/virtual-secure-boot
         run: python -m unittest discover -v
+
+      - name: Run read-only mobile receiver tests
+        run: python -m unittest MOBILE.test_pc_receiver -v
