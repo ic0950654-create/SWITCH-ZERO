@@ -64,3 +64,18 @@ python -m unittest test_identity_security_test.py -v
 - 실제 시스템 앱 위장, 서명 위조, 보안 검사 우회 또는 콘솔 통신은 수행하지 않습니다.
 
 새 identity 검사 테스트 5개는 동일한 로직을 로컬에서 실행해 통과했습니다. GitHub Actions 및 실기기 검증은 하지 않았습니다.
+
+
+## 통합 보안 검사 흐름 (호스트 전용)
+`secure_installer_flow.py`는 기존 가상 부팅 모델, 합성 앱 신원 정책, Android artifact SHA-256 검사를 한 번에 실행해 dry-run 결과를 만듭니다.
+
+```sh
+python secure_installer_flow.py examples/success.json examples/android_package.json examples/synthetic_trusted_app.json examples/package_manifest.json
+python -m unittest test_secure_installer_flow.py -v
+```
+
+- 세 검사 중 하나라도 실패하거나 정보가 부족하면 `blocked`입니다.
+- 모든 검사가 통과해도 결과는 `dry_run_ready`일 뿐 실제 설치 가능 또는 콘솔 인증 성공을 의미하지 않습니다.
+- 합성 신원 정책은 실제 OS 서명 검증이 아니며, artifact 해시는 매니페스트와의 무결성 비교입니다.
+- 실제 Switch, USB, eMMC, SD 카드 또는 파티션에 접근하거나 쓰지 않습니다.
+- 새 통합 테스트 4개를 추가했습니다. 이 테스트 파일은 아직 실행 결과를 확인하지 않았습니다.
