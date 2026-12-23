@@ -48,3 +48,19 @@ python package_inspector.py examples/package_manifest.json
 - 예시 payload는 동작하지 않는 테스트용 텍스트입니다.
 
 새 검사기용 unittest 6개를 추가했습니다. 동일한 검사 로직을 로컬 임시 디렉터리에서 검증한 6개 테스트는 통과했으며, 저장소에 있는 테스트 파일 자체의 실행은 아직 확인하지 않았습니다.
+
+
+## 시스템 앱 표시명 위장 탐지 실험
+`identity_security_test.py`는 합성 앱 식별정보를 가상 정책과 비교합니다.
+```sh
+python identity_security_test.py examples/fake_system_app.json
+python identity_security_test.py examples/synthetic_trusted_app.json
+python -m unittest test_identity_security_test.py -v
+```
+- 표시 이름(예: "System Settings")만으로 신뢰하지 않습니다.
+- 합성 package ID, signer ID, origin 값이 정책과 일치하지 않으면 차단합니다.
+- 시스템 앱 이름을 흉내 낸 불일치는 `system_label_spoof_attempt`로 분류합니다.
+- 이 정책값은 테스트용 문자열이며 실제 OS 서명·시스템 파티션 검증이 아닙니다.
+- 실제 시스템 앱 위장, 서명 위조, 보안 검사 우회 또는 콘솔 통신은 수행하지 않습니다.
+
+새 identity 검사 테스트 5개는 동일한 로직을 로컬에서 실행해 통과했습니다. GitHub Actions 및 실기기 검증은 하지 않았습니다.
