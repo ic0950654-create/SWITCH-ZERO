@@ -52,8 +52,8 @@ PegaSwitch 등 구형 Switch 소프트웨어 진입 프로젝트를 통째로 �
 - [x] PegaSwitch의 DNS/HTTP 전달 계층과 exploit 프레임워크 구성 역할 확인
 - [x] PegaSwitch가 구형 WebKit 기반 펌웨어 대상임을 확인
 - [x] Mariko 연구에서 BrowserDll/openWeb, Applet, USB/MTP 및 정적 분석이 다뤄지는 점 확인
-- [ ] 일반 서버/로그 코드와 exploit 전용 코드의 전체 의존성 맵 작성
-- [ ] mock fixture 기반의 안전한 호환성 진단기 작성
+- [ ] 일반 서버/로그 코드와 exploit 전용 코드의 전체 의존성 맵 작성 (PegaSwitch 전체 의존성 검토는 남음)
+- [x] mock fixture 기반의 안전한 호환성 진단기 작성 (127.0.0.1 전용 HTTP 진단기 및 4개 테스트 통과)
 - [ ] HOS 23.6.0에 대한 공개 artifact/변경점 목록 검증
 - [ ] 버전별 비교 보고서 자동화
 
