@@ -48,3 +48,13 @@ Android 버전, 제조사 Bluetooth/HID 처리, Joy-Con 모델에 따라 인식 
 - 선택적으로 Secure Installer Flow 결과 JSON을 --route-result로 지정하면 휴대폰에 두 경로의 dry-run 상태를 반환합니다.
 - 실제 APK 빌드와 기기 간 통신 테스트는 아직 수행하지 않았습니다.
 - 예시 주소는 사용자가 직접 지정해야 하며 자동 네트워크 검색은 하지 않습니다.
+
+
+## PC 수신기 로컬 테스트
+저장소 루트에서 다음 명령으로 loopback 전용 단위 테스트를 실행할 수 있습니다.
+
+```sh
+python -m unittest MOBILE.test_pc_receiver -v
+```
+
+이 테스트는 127.0.0.1 내부에서만 HTTP 요청을 보내며 실제 휴대폰이나 Switch에는 연결하지 않습니다.
