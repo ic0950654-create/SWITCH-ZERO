@@ -45,3 +45,33 @@
 - PROJECT ZERO 연구 상태 보고: https://project-zero-research.vercel.app/en/research
 - Mariko 23.0.1 공개 연구 triage: https://github.com/KriskoAdam/project-zero-switch-mariko/issues/5
 - Switch OLED / Mariko 공개 진입점 조사: https://github.com/Tirexisso1010o/TX10LED
+
+
+## 가상 인증 통과 모델 — SWITCH-ZERO Virtual Secure Boot
+
+### 사용자 제안
+실제 보안 검사를 해제하는 대신, 인증 과정을 가상으로 통과시킨 뒤 다음 부팅 단계로 넘어가는 흐름을 구상했습니다.
+
+### 기술적 구분
+- PC 내부의 시뮬레이터가 가상 입력을 `trusted`로 표시하는 것은 가능합니다.
+- 이 가상 표시는 실제 Mariko BootROM, 퓨즈 기반 신뢰, BCT 서명 검증 또는 Package1 인증을 통과시키지 않습니다.
+- Mariko BCT는 서명 및 암호화 구조를 사용하고, Mariko Package1은 서명·암호화된 형식입니다. 따라서 설치 프로그램이 자체적으로 '통과'라고 표시하는 것만으로 실제 하드웨어 신뢰 경계가 바뀌지 않습니다.
+- 실제 콘솔에 가짜 인증 결과를 전달하거나 검증을 우회하는 기능은 이 프로젝트 범위에 포함하지 않습니다.
+
+### 호스트 전용 구현
+`TOOLS/virtual-secure-boot/`에 합성 시나리오 기반 모델을 추가했습니다.
+- BootROM 모델 → Package1 모델 → handoff 모델의 추상 상태 전이
+- 각 단계는 `trusted`, `rejected`, `unknown` 중 하나로 표현
+- 거부 또는 정보 부족이면 Android 설치 모델은 fail-closed로 차단
+- 모든 단계가 가상 성공이어도 결과는 `simulated_ready`이며, 실제 기기 부팅 성공을 의미하지 않음
+- 콘솔 USB/eMMC 통신, 실제 키·서명 검증, 펌웨어 수정 기능은 없음
+
+### 증거 수준 및 한계
+- 공개 문서에 기반한 부팅 구성요소의 역할: 문서 조사
+- 시뮬레이터 상태 전이: 호스트 전용 개념 모델
+- 실제 Mariko에서 가상 인증을 받아들이게 할 방법: 확인되지 않음
+- 실제 기기 테스트: 수행하지 않음
+
+### 참고 자료
+- SwitchBrew — BCT: https://switchbrew.org/wiki/BCT
+- SwitchBrew — Package1: https://switchbrew.org/wiki/Package1
