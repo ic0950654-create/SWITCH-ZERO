@@ -1,0 +1,6 @@
+{
+  "display_label": "SWITCH-ZERO Test Panel",
+  "package_id": "org.switchzero.synthetic.systempanel",
+  "signer_id": "TEST-ONLY-TRUSTED-SIGNER",
+  "origin": "verified_system_partition"
+}
