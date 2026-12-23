@@ -43,3 +43,12 @@ SD카드/
 - 순정 Switch V2: 이 패키지 자체로는 실행 불가
 
 부팅 진입 경로가 공개 자료로 검증되기 전에는 Switch용 부팅 파일, 파티션 변경 또는 실기기 설치를 시도하지 않습니다.
+
+
+## 자동 ZIP 패키지 만들기
+GitHub 저장소의 Actions에서 `Host-only Python tests` 워크플로를 실행하면 Android debug APK 빌드 뒤 SD 카드 ZIP을 조립합니다.
+- Actions 실행 결과의 Artifacts에서 `SWITCH-ZERO-SD-CARD`를 다운로드합니다.
+- ZIP을 풀면 내부에 `SWITCH-ZERO` 폴더가 있습니다.
+- 이 ZIP은 문서, 호스트용 진단 도구, Android 휴대폰용 APK를 묶은 보관 패키지입니다.
+- APK는 Switch에서 실행되지 않으며, 이 ZIP도 순정 Switch V2의 부팅 경로를 제공하지 않습니다.
+- 워크플로가 아직 실행 중이거나 실패했다면 Artifact가 표시되지 않을 수 있습니다.
