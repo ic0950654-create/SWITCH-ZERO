@@ -1,0 +1,30 @@
+{
+  "project": "SWITCH-ZERO",
+  "package_type": "sd_card_storage_bundle",
+  "version": "0.1.0",
+  "target_device": {
+    "model": "Nintendo Switch V2 / Mariko",
+    "firmware_reported": "23.6.0",
+    "modchip": false,
+    "stock_state": true
+  },
+  "execution_status": "NOT_EXECUTABLE_ON_STOCK_SWITCH",
+  "purpose": [
+    "offline_project_storage",
+    "research_documents",
+    "host_only_tools",
+    "android_companion_artifact_storage"
+  ],
+  "important_notes": [
+    "Copying this bundle to an SD card does not create a boot entrypoint.",
+    "The Android companion APK is for Android phones, not Nintendo Switch.",
+    "Host tools require a compatible PC environment and do not run on the Switch.",
+    "No verified stock Mariko SD-only arbitrary-code execution path is established by this project."
+  ],
+  "folders": [
+    "DOCUMENTS/",
+    "ANDROID_COMPANION/",
+    "HOST_TOOLS/",
+    "RESULTS/"
+  ]
+}
