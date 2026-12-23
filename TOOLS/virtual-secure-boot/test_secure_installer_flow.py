@@ -72,5 +72,28 @@ class SecureInstallerFlowTests(unittest.TestCase):
         self.assertEqual(result["parallel_load_result"]["final_status"], "security_recheck_blocked")
         self.assertEqual(result["status"], "blocked")
 
+
+    def test_alternate_routes_are_compared_in_combined_output(self):
+        result = build_secure_plan(SCENARIO, PACKAGE, IDENTITY, self.manifest,
+                                   alternate_route={"package_format": "zip"})
+        comparison = result["alternate_route_comparison"]
+        self.assertEqual(comparison["status"], "comparison_complete")
+        self.assertIn("direct_file", comparison["routes"])
+        self.assertIn("managed_installer", comparison["routes"])
+        self.assertEqual(result["status"], "dry_run_ready")
+
+    def test_alternate_routes_cannot_override_failed_boot_gate(self):
+        scenario = dict(SCENARIO, bootrom_model="rejected")
+        result = build_secure_plan(scenario, PACKAGE, IDENTITY, self.manifest,
+                                   alternate_route={"package_format": "zip"})
+        self.assertEqual(result["alternate_route_comparison"]["status"], "blocked")
+        self.assertEqual(result["status"], "blocked")
+
+    def test_alternate_routes_reject_unsupported_format(self):
+        result = build_secure_plan(SCENARIO, PACKAGE, IDENTITY, self.manifest,
+                                   alternate_route={"package_format": "apk"})
+        self.assertEqual(result["alternate_route_comparison"]["status"], "blocked")
+        self.assertEqual(result["status"], "blocked")
+
 if __name__ == "__main__":
     unittest.main()
