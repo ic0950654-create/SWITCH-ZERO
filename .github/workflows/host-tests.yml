@@ -47,7 +47,9 @@ jobs:
             echo "Android SDK manager not found under ANDROID_HOME=$ANDROID_HOME"
             exit 1
           fi
+          set +o pipefail
           yes | "$SDKMANAGER" --licenses
+          set -o pipefail
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
         working-directory: MOBILE/android-app
