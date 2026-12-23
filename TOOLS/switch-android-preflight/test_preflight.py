@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -40,7 +41,7 @@ class PreflightTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             self.make_bundle(root)
-            (root / "HOST_TOOLS").rmdir()
+            shutil.rmtree(root / "HOST_TOOLS")
             result = inspect_bundle(root)
             self.assertEqual(result["status"], "blocked")
             self.assertTrue(any("HOST_TOOLS" in item for item in result["errors"]))
