@@ -1,7 +1,17 @@
 # Android 포팅 조사
 
 ## 기존 기반
-Switchroot 프로젝트는 Nintendo Switch용 Android 포팅을 제공해 왔습니다. 다만 Mariko V2에서 실제 설치·부팅을 하려면 지원되는 부팅 진입 수단이 필요하며, Android 이미지 파일만 SD 카드에 복사하는 것으로는 충분하지 않습니다.
+Switchroot는 Nintendo Switch용 Android 및 Linux 포팅을 개발하는 공개 프로젝트입니다.
+
+## Mariko 지원 범위
+- Switchroot Android 14/15 문서는 odin(V1), modin(V2), vali(Lite), fric(OLED) 등 모든 SKU 지원을 설명합니다.
+- Switchroot FAQ는 Mariko(V2), Lite, OLED에서 Android/Linux 실행이 가능하지만 모드칩이 필요하다고 명시합니다.
+- 따라서 'Mariko용 Android 포팅이 존재한다'는 사실은 '순정 Mariko에서 모드칩 없이 부팅할 수 있다'는 뜻이 아닙니다.
+
+## Android 버전별 참고
+- Android 14/15: Switchroot의 최신 안내에서 여러 Switch SKU 지원을 명시합니다.
+- Android 10: Switchroot의 Android 10 안내는 기본적으로 RCM 취약 V1 또는 하드웨어 개조된 패치 V1을 요구하며, 일반 순정 Mariko V2 지원 경로로 안내하지 않습니다.
+- 실제 설치·부팅 전제조건은 사용하려는 Android 릴리스와 부트로더 버전에 따라 달라질 수 있습니다.
 
 ## 구성요소 조사
 - Linux 커널 및 기기별 패치
@@ -11,5 +21,13 @@ Switchroot 프로젝트는 Nintendo Switch용 Android 포팅을 제공해 왔습
 - Joy-Con 및 도킹 지원
 - SD 카드 파티션 및 파일시스템 요구사항
 
-## 범위
-기존 포팅의 호환성·라이선스·빌드 요구사항을 조사합니다. 부팅 진입 문제가 해결되었다고 가정하지 않으며, 실제 기기에서 확인되지 않은 기능은 지원 완료로 표시하지 않습니다.
+## 현재 결론
+Android 포팅 기술은 기존 Switchroot 프로젝트를 기반으로 조사할 수 있습니다. 그러나 이 프로젝트의 가장 큰 미해결 문제는 Android 이미지 제작이 아니라, 순정 V2에서 모드칩 없이 사용자 지정 부트로더를 시작할 수 있는 공개 검증된 경로의 존재 여부입니다.
+
+부팅 진입 경로가 확인되기 전에는 SD 카드 파티션 변경이나 실기기 설치를 진행하지 않습니다.
+
+## 참고 자료
+- Switchroot Android 14/15: https://wiki.switchroot.org/wiki/android/android-14-15
+- Switchroot FAQ: https://wiki.switchroot.org/wiki/faq
+- Switchroot Android 10 setup: https://wiki.switchroot.org/wiki/android/android-10/10-q-setup-guide
+- Switchroot 프로젝트: https://switchroot.org/
