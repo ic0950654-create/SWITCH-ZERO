@@ -1,9 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:theme="@android:style/Theme.Material.Light"
-        android:label="SWITCH-ZERO Mobile"
-        android:usesCleartextTraffic="true">
+        android:label="SWITCH-ZERO Mobile">
         <activity
             android:name=".MainActivity"
             android:exported="true">
