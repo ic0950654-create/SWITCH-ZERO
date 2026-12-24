@@ -1,30 +1,23 @@
-# Mobile Companion 상태 프로토콜
+# Mobile Companion 로컬 기록 형식
 
-휴대폰 앱에서 PC의 호스트 전용 테스트 수신기로 보내는 상태 정보의 최소 형식입니다.
+앱은 현재 상태를 PC로 보내지 않고 Android 앱 내부 저장소에 기록합니다.
+
+기록 예시:
 
 ```json
 {
   "app": "SWITCH-ZERO-Mobile",
   "mode": "simulation_only",
-  "controller_connected": true,
-  "controller_name": "Android InputDevice label",
-  "last_input": "KEYCODE_BUTTON_A",
-  "console_access": false
+  "controller_connected": false,
+  "controller_name": "인식된 입력 장치 목록",
+  "last_input": "마지막 입력: 없음",
+  "console_access": false,
+  "saved_at": "2026-12-24 16:00:00"
 }
 ```
 
 ## 규칙
 - `mode`는 항상 `simulation_only`입니다.
 - `console_access`는 항상 `false`입니다.
-- 비밀번호, 인증 토큰, Nintendo 계정 정보, 기기 식별번호는 보내지 않습니다.
-- PC 수신기는 이 데이터를 명령으로 해석하지 않고 기록·표시만 해야 합니다.
-
-
-## PC 응답
-수신기는 POST /status 요청을 검증한 뒤 다음 정보를 반환할 수 있습니다.
-- received: 상태 JSON 수신 여부
-- mode: 항상 simulation_only
-- console_access: 항상 false
-- alternate_route_comparison: 사전에 생성된 호스트 전용 검사 결과의 최소 요약 또는 null
-
-수신기는 앱이 보낸 값을 명령으로 실행하지 않으며, 수신된 입력을 Switch에 전달하지 않습니다.
+- 기록은 휴대폰 내부 SharedPreferences에 저장합니다.
+- 네트워크 전송, Switch 명령, 파일 주입, 펌웨어 쓰기 기능은 없습니다.
