@@ -125,3 +125,48 @@ LineageOS의 V2 설치 문서는 다음 사항을 명시한다.
 - Switchroot Android 14/15 지원 개요: https://wiki.switchroot.org/wiki/android/android-14-15
 
 이 내용은 공식 지원·빌드 문서의 정리이며, 설치를 수행하거나 보안 제한을 우회하라는 안내가 아니다.
+
+## 8. LineageOS 22.2 기기 트리 의존성 추적 (2026-12-27)
+
+공식 LineageOS GitHub의 `lineage-22.2` 브랜치 파일을 직접 읽어 `nx_tab` 기기 트리의 의존성 연결을 확인했다. 아래 SHA 값은 **파일 blob SHA**이며, 저장소 커밋 SHA가 아니다.
+
+### 확인된 연결
+
+1. `LineageOS/android_device_nintendo_nx_tab`
+   - `BoardConfig.mk`는 `device/nintendo/nx/BoardConfig.mk`를 include한다.
+   - 파일 blob SHA: `cf522f81d47ba7e8b27ef71df62711de683ff631`
+   - `lineage.dependencies`는 `android_device_nintendo_nx`를 `device/nintendo/nx`에 배치한다.
+   - 파일 blob SHA: `8dcedd0bfc07e2b2797583b33e07285db82b3936`
+   - `device.mk` 역시 공통 `device/nintendo/nx/device.mk`를 상속한다.
+   - 파일 blob SHA: `c180968a084ba6299f69de68e9ddfea5e02eac25`
+
+2. `LineageOS/android_device_nintendo_nx`
+   - 공통 `BoardConfig.mk`는 `TARGET_OTA_ASSERT_DEVICE := nx,nx_tab`로 두 제품 코드를 허용한다.
+   - 커널 소스 경로는 `kernel/nvidia/kernel-$(TARGET_KERNEL_VERSION)-nx`로 지정된다.
+   - 커널 설정은 `tegra_android_defconfig`로 지정된다.
+   - `device.mk`는 `TARGET_KERNEL_VERSION ?= 4.9`를 설정한다.
+   - 따라서 최종 소스 경로는 `kernel/nvidia/kernel-4.9-nx`로 해석된다.
+   - 공통 트리의 `lineage.dependencies`는 다음 저장소들을 선언한다: `android_device_nvidia_t210-common`, `android_hardware_nintendo_arm-trusted-firmware`, `android_hardware_nintendo_joycond`, `android_kernel_nvidia_cypress-fmac-upstream`, `android_kernel_nvidia_exfat`, `android_kernel_nvidia_kernel-nx`, `android_kernel_nvidia_nvidia-nx`, `android_kernel_nvidia_nvgpu`, `android_kernel_nvidia_wireguard`, 여러 NVIDIA 하드웨어 저장소 및 GCC 9.3 도구체인.
+   - 공통 `BoardConfig.mk` 파일 blob SHA: `8f46a62d95054439a58651d4dd8bb19de9cd242c`
+   - 공통 `device.mk` 파일 blob SHA: `bea5ad0660a793b7d5f469fa152bb615bbaff69b`
+   - 공통 `lineage.dependencies` 파일 blob SHA: `7b68abc77cc97fae7fdabe530772b8fefd89d693`
+
+3. `LineageOS/android_kernel_nvidia_kernel-nx`
+   - `lineage-22.2` 브랜치의 Makefile은 Linux `4.9.141`을 표시한다.
+   - 파일 blob SHA: `c57bbb38c5542ed75c05d6007ae004d2b19d1cda`
+   - 이 버전 문자열은 소스 Makefile에서 직접 확인한 값이다. 개별 기기 빌드 산출물의 커널 해시 또는 manifest의 고정 커밋 SHA와 동일한 뜻은 아니다.
+
+### 아직 확인되지 않은 부분
+
+- Switchroot의 별도 Android 14/15 manifest XML에서 각 저장소를 어떤 revision으로 고정하는지 확인하지 못했다.
+- 위에서 확인한 LineageOS 22.2 의존성은 브랜치 파일 기준이며, Switchroot 배포 빌드가 동일한 각 저장소 커밋을 사용했는지까지 입증하지는 않는다.
+- `modin`별 DTB/DT overlay 선택과 실제 패키지 내 파일 매핑은 별도 검증이 필요하다.
+- 커널 defconfig의 실제 경로와 빌드 산출물 해시 연결은 추가 확인이 필요하다.
+
+참고 저장소:
+- https://github.com/LineageOS/android_device_nintendo_nx_tab/tree/lineage-22.2
+- https://github.com/LineageOS/android_device_nintendo_nx/tree/lineage-22.2
+- https://github.com/LineageOS/android_kernel_nvidia_kernel-nx/tree/lineage-22.2
+- https://github.com/LineageOS/android_device_nvidia_t210-common/tree/lineage-22.2
+
+이번 단계는 공개 소스의 읽기 전용 분석이다. 빌드·설치·부팅 또는 보안 제한 변경은 수행하지 않았다.
