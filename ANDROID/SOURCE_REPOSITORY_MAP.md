@@ -67,7 +67,29 @@ Switchroot Android 14/15 Wiki는 Android 14를 LineageOS 21, Android 15를 Linea
 - [ ] GPU userspace blobs의 출처·버전·라이선스 확인
 - [ ] Android 11과 Android 14/15 간 Mariko 관련 변경 이력 비교
 
+
+## 5. Android 14/15 manifest pinning 상태 재점검
+
+2026-12-27에 Switchroot의 공개 `android/manifest` 프로젝트를 다시 확인했다. 프로젝트 자체는 존재하지만, 이번 공개 웹 조회에서는 저장소 트리와 Android 14/15용 `default.xml` 또는 include manifest의 내용을 읽을 수 없었다. 따라서 현재 시점의 manifest branch, project revision, kernel/DT 저장소의 고정 SHA를 확보했다고 기록하지 않는다.
+
+- Manifest 프로젝트: https://gitlab.com/switchroot/android/manifest (Project ID 13548912)
+- 확인 결과: 프로젝트 존재 확인; manifest XML 및 revision 목록 미확인
+- Android device tree의 2023년 LineageOS 19.1 커밋 `6f93643b`는 과거의 SKU 구조 설명에만 사용한다. 당시 커밋 설명은 패키지 DTB가 `odin`만 포함하고 다른 변형은 후속 작업 대상으로 적고 있으므로, 이를 Android 14/15의 DTB 구성으로 오해하면 안 된다.
+
+추가적인 교차 확인 단서로, 2026-02-01 날짜의 LineageOS 22.2 `nx_tab` 버그 보고에는 커널 release string `4.9.141-g4d926f3d570e`가 기재되어 있다. 이는 실제 배포 빌드에서 관찰된 커널 버전 문자열의 단서일 뿐, Switchroot 소스 저장소의 commit SHA나 Mariko V2 SKU별 커널 선택을 입증하지 않는다.
+
+### 조사 상태 정정
+
+- [x] Switchroot Android manifest 프로젝트의 존재 확인
+- [ ] Android 14/15 manifest XML 및 include manifest 확보
+- [ ] manifest에 고정된 각 저장소의 정확한 revision SHA 확보
+- [ ] nx_tab 배포 커널 release string과 실제 커널 저장소 commit 간 연결 확인
+
 ## 6. 현재 결론
+
+공식 문서에서 커널·DT·펌웨어의 소스 저장소 경로와 manifest 프로젝트의 존재까지는 식별했다. 그러나 Android 14/15의 정확한 pinned commit, V2 전용 DT overlay, 개별 드라이버-펌웨어 매핑은 아직 확인되지 않았다.
+
+이 문서는 공개 소스의 구조를 조사하는 문서이며, 순정·무모드칩 Switch V2에서 SD 카드만으로 Android를 시작할 수 있는 경로를 입증하지 않는다. 보안 우회, 부트 체인 변경, 파티션 변경 또는 실기기 설치 절차는 다루지 않는다.
 
 공식 문서에서 커널·DT·펌웨어의 소스 저장소 경로까지는 식별했다. 그러나 Android 14/15의 정확한 pinned commit, V2 전용 DT overlay, 개별 드라이버-펌웨어 매핑은 아직 확인되지 않았다.
 
