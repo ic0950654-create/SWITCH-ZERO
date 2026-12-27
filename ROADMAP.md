@@ -18,7 +18,7 @@
 - [x] PegaSwitch·Deja Vu/Caffeine·Fusée Gelée 등 소프트웨어 진입 방식의 공개 소스/구조 분석
 - [x] 구형 진입 코드에서 재사용 가능한 일반 구성요소와 Mariko 이식 한계를 분리한 단계별 포팅 계획 작성
 - [x] Android 10/11/14/15의 공식 Mariko 지원 범위와 커널·GPU·DTB·무선·입력·전원 구성요소를 공개 문서 기준으로 분류 (상세 매트릭스 작성; 소스 파일별 검증은 미완료)
-- [x] SD 카드 번들 구조·manifest·파일 읽기 가능 여부를 검사하는 호스트 전용 preflight 도구 및 테스트 4개 추가 (실제 콘솔 실행/설치 기능 없음; Actions 검증 대기)
+- [x] SD 카드 번들 구조·manifest·파일 읽기 가능 여부를 검사하는 호스트 전용 preflight 도구 및 테스트 4개 추가 (실제 콘솔 실행/설치 기능 없음; GitHub Actions Run #34 통과)
 
 ## 2단계 — 가능성 평가
 - [x] 구형 코드에서 일반 HTTP 처리 아이디어를 분리해 loopback-only 진단기 구현 및 합성 테스트 4개 통과 (호스트 전용; 콘솔 미연결)
@@ -65,20 +65,13 @@
 - [x] PC 수신기가 선택적 경로 비교 dry-run 요약을 휴대폰에 반환하도록 연결 (APK/실기기 통신 테스트 미실행)
 - [x] PC 수신기 loopback 단위 테스트 3개 추가 및 GitHub Actions 실행 성공 (Run #11)
 - [ ] 실제 휴대폰에서 조이콘 호환성 확인 (콘솔 연결 없이; 사용 가능할 때 진행)
-- [x] Android debug APK용 GitHub Actions 빌드 및 artifact 업로드 성공 (Run #15; `SWITCH-ZERO-Mobile-debug`; 휴대폰 설치·실행 검증은 미완료)
+- [x] Android debug APK용 GitHub Actions 빌드 및 artifact 업로드 성공 (Run #34; `SWITCH-ZERO-Mobile-debug`; 휴대폰 설치·실행 검증은 미완료)
 
 ## 5단계 — SD 카드 오프라인 패키지
 - [x] SD 카드 보관용 폴더 구조와 한국어 안내서 추가
 - [x] 패키지 manifest에 대상 기기·실행 제한·폴더 용도 기록
-- [ ] 실제 SD 카드에 복사한 뒤 파일 열림 및 체크섬 확인 (사용자 SD 카드 접근 가능 시)
-- [ ] Switch에서 실행 가능한 SD 전용 경로가 공개적으로 검증되는지 재평가
-
-## 5단계 — SD 카드 오프라인 패키지
-- [x] SD 카드 보관용 폴더 구조와 한국어 안내서 추가
-- [x] 패키지 manifest에 대상 기기·실행 제한·폴더 용도 기록
-- [x] GitHub Actions에서 Android APK와 문서·호스트 도구를 묶는 SD 카드 ZIP artifact 생성 작업 추가 (실행 결과 미확인)
-- [ ] SD 카드 ZIP 워크플로 실행 성공 및 artifact 확인
-- [ ] 실제 SD 카드에 복사한 뒤 파일 열림 및 체크섬 확인 (사용자 SD 카드 접근 가능 시)
+- [x] GitHub Actions에서 Android APK와 문서·호스트 도구를 묶는 SD 카드 ZIP 생성 및 artifact 업로드 성공 (Run #34; `SWITCH-ZERO-SD-CARD`)
+- [ ] SD 카드 ZIP을 내려받아 실제 SD 카드에 복사한 뒤 파일 열림 및 체크섬 확인 (사용자 SD 카드 접근 가능 시)
 - [ ] Switch에서 실행 가능한 SD 전용 경로가 공개적으로 검증되는지 재평가
 
 ## 진행 원칙
