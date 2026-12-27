@@ -17,7 +17,7 @@
 - [x] RCMloader·PC 페이로드 주입기·RCM Jig·UDPIH 등 USB 기반 장치/방식 비교
 - [x] PegaSwitch·Deja Vu/Caffeine·Fusée Gelée 등 소프트웨어 진입 방식의 공개 소스/구조 분석
 - [x] 구형 진입 코드에서 재사용 가능한 일반 구성요소와 Mariko 이식 한계를 분리한 단계별 포팅 계획 작성
-- [ ] Android 버전별 커널·드라이버 구성요소 상세 목록화
+- [x] Android 10/11/14/15의 공식 Mariko 지원 범위와 커널·GPU·DTB·무선·입력·전원 구성요소를 공개 문서 기준으로 분류 (상세 매트릭스 작성; 소스 파일별 검증은 미완료)
 - [x] SD 카드 번들 구조·manifest·파일 읽기 가능 여부를 검사하는 호스트 전용 preflight 도구 및 테스트 4개 추가 (실제 콘솔 실행/설치 기능 없음; Actions 검증 대기)
 
 ## 2단계 — 가능성 평가
@@ -43,6 +43,10 @@
 - [x] 두 패키지 전달 경로 비교를 Secure Installer Flow에 연결하고 기존 부팅·artifact 검사 결과를 공통 게이트로 적용 (통합 테스트 3개 추가, 실행 미확인)
 
 ## 3단계 — 안전한 포팅 준비
+- [ ] Switchroot Android 14/15의 정확한 kernel manifest·commit·defconfig 확인
+- [ ] Mariko(modin) device tree 및 overlay 파일 목록 작성
+- [ ] GPU·Wi-Fi·Bluetooth·오디오 커널 모듈과 firmware 파일의 실제 소스 경로 매핑
+- [ ] Shield Experience blobs의 출처·버전·라이선스 및 재배포 조건 검토
 - [ ] 기존 Android 포팅 소스와 라이선스 검토
 - [ ] 커널·DTB·vendor 구성요소의 호환성 조사
 - [ ] 실제 기기 변경 없이 빌드 환경 및 소스 구조 준비
