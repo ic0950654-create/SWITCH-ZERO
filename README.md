@@ -35,6 +35,7 @@ Mariko 기반 V2는 초기 Erista V1과 부팅 보안 및 RCM 취약점 상태�
 - [Mariko 하드웨어 분석](RESEARCH/MARIKO_ANALYSIS.md)
 - [펌웨어 23.6.0 기록](RESEARCH/FIRMWARE_23.6.0.md)
 - [Android 커널 및 포팅 조사](ANDROID/PORTING.md)
+- [Android 커널·드라이버 호환성 매트릭스](ANDROID/COMPATIBILITY_MATRIX.md)
 
 ## 상태
 조사 및 호스트 전용 도구 개발 단계. 실제 기기 부팅 성공이나 무모드칩 부팅 가능성은 아직 확인되지 않았습니다.
