@@ -47,6 +47,7 @@
 - [x] Switchroot Android manifest 프로젝트 존재 확인 (프로젝트 ID 13548912; Android 14/15 manifest XML과 revision은 아직 미확인)
 - [x] LineageOS 공식 nx_tab V2 문서에서 modin/Android 15 지원, 빌드 타깃 및 modchip 부팅 전제조건 확인 (순정 V2 부팅 경로가 아님)
 - [x] 전체 LineageOS 22.2 빌드의 공식 PC 요구사항(RAM 64 GB, 저장공간 400 GB 이상)과 현재 개발 노트북 사양의 차이 기록
+- [x] LineageOS 22.2의 nx_tab → nx 공통 기기 트리 → kernel-4.9-nx 의존성 연결과 선언된 하드웨어 저장소 목록 확인 (브랜치 파일 기준; Switchroot 고정 revision은 미확인)
 - [ ] Switchroot Android 14/15의 정확한 kernel manifest·commit·defconfig 확인
 - [ ] Mariko(modin) device tree 및 overlay 파일 목록 작성
 - [ ] GPU·Wi-Fi·Bluetooth·오디오 커널 모듈과 firmware 파일의 실제 소스 경로 매핑
