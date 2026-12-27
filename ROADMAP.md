@@ -43,6 +43,7 @@
 - [x] 두 패키지 전달 경로 비교를 Secure Installer Flow에 연결하고 기존 부팅·artifact 검사 결과를 공통 게이트로 적용 (통합 테스트 3개 추가, 실행 미확인)
 
 ## 3단계 — 안전한 포팅 준비
+- [x] Switchroot 개발자 문서가 지목한 커널·GPU·Device Tree·Android device tree·NX firmware 저장소 경로를 목록화 (정확한 Android 14/15 pinned commit 및 V2별 파일 매핑은 미완료; `ANDROID/SOURCE_REPOSITORY_MAP.md`)
 - [ ] Switchroot Android 14/15의 정확한 kernel manifest·commit·defconfig 확인
 - [ ] Mariko(modin) device tree 및 overlay 파일 목록 작성
 - [ ] GPU·Wi-Fi·Bluetooth·오디오 커널 모듈과 firmware 파일의 실제 소스 경로 매핑
