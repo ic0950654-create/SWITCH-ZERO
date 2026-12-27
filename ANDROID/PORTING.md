@@ -10,15 +10,20 @@ Switchroot는 Nintendo Switch용 Android 및 Linux 포팅을 개발하는 공개
 
 ## Android 버전별 참고
 - Android 14/15: Switchroot의 최신 안내에서 여러 Switch SKU 지원을 명시합니다.
+- Android 11: Switchroot 안내에 Mariko V2/Lite/OLED 지원이 명시되어 있습니다.
 - Android 10: Switchroot의 Android 10 안내는 기본적으로 RCM 취약 V1 또는 하드웨어 개조된 패치 V1을 요구하며, 일반 순정 Mariko V2 지원 경로로 안내하지 않습니다.
 - 실제 설치·부팅 전제조건은 사용하려는 Android 릴리스와 부트로더 버전에 따라 달라질 수 있습니다.
 
 ## 구성요소 조사
+세부 항목별 공개 근거, 확인 수준 및 미확인 사항은 [Android 커널·드라이버 호환성 매트릭스](COMPATIBILITY_MATRIX.md)에 정리했습니다.
+
+현재 조사 범위:
 - Linux 커널 및 기기별 패치
 - device tree / DTB
 - Android boot image 및 vendor 구성
-- GPU, 디스플레이, 오디오, Wi-Fi, Bluetooth 드라이버
+- GPU, 디스플레이, 터치, 오디오, Wi-Fi, Bluetooth
 - Joy-Con 및 도킹 지원
+- USB-C, 전원·열·배터리
 - SD 카드 파티션 및 파일시스템 요구사항
 
 ## 현재 결론
@@ -28,10 +33,10 @@ Android 포팅 기술은 기존 Switchroot 프로젝트를 기반으로 조사�
 
 ## 참고 자료
 - Switchroot Android 14/15: https://wiki.switchroot.org/wiki/android/android-14-15
+- Switchroot Android 11 setup: https://wiki.switchroot.org/wiki/android/android-11/11-r-setup-guide
 - Switchroot FAQ: https://wiki.switchroot.org/wiki/faq
 - Switchroot Android 10 setup: https://wiki.switchroot.org/wiki/android/android-10/10-q-setup-guide
 - Switchroot 프로젝트: https://switchroot.org/
-
 
 ## 호스트 전용 설치 흐름 프로토타입
 `TOOLS/virtual-secure-boot/installer_flow.py`를 통해 가상 부팅 모델과 Android 패키지 메타데이터 검사 흐름을 연결했습니다.
@@ -40,7 +45,6 @@ Android 포팅 기술은 기존 Switchroot 프로젝트를 기반으로 조사�
 - 상태가 거부/미확인이거나 메타데이터가 불완전하면 `blocked`로 종료합니다.
 - 실제 스위치의 인증을 속이거나 BootROM/Package1 검증을 통과시키는 기능은 없습니다.
 - 호스트 단위 테스트 8개가 가져온 소스 스냅샷에서 통과했습니다. 실기기 및 GitHub Actions 검증은 아닙니다.
-
 
 ## Android 패키지 무결성 사전 검사기
 `TOOLS/virtual-secure-boot/package_inspector.py`를 추가했습니다.
