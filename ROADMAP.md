@@ -45,6 +45,8 @@
 ## 3단계 — 안전한 포팅 준비
 - [x] Switchroot 개발자 문서가 지목한 커널·GPU·Device Tree·Android device tree·NX firmware 저장소 경로를 목록화 (정확한 Android 14/15 pinned commit 및 V2별 파일 매핑은 미완료; `ANDROID/SOURCE_REPOSITORY_MAP.md`)
 - [x] Switchroot Android manifest 프로젝트 존재 확인 (프로젝트 ID 13548912; Android 14/15 manifest XML과 revision은 아직 미확인)
+- [x] LineageOS 공식 nx_tab V2 문서에서 modin/Android 15 지원, 빌드 타깃 및 modchip 부팅 전제조건 확인 (순정 V2 부팅 경로가 아님)
+- [x] 전체 LineageOS 22.2 빌드의 공식 PC 요구사항(RAM 64 GB, 저장공간 400 GB 이상)과 현재 개발 노트북 사양의 차이 기록
 - [ ] Switchroot Android 14/15의 정확한 kernel manifest·commit·defconfig 확인
 - [ ] Mariko(modin) device tree 및 overlay 파일 목록 작성
 - [ ] GPU·Wi-Fi·Bluetooth·오디오 커널 모듈과 firmware 파일의 실제 소스 경로 매핑
