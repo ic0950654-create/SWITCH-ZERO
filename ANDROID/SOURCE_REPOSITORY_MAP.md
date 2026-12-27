@@ -90,3 +90,38 @@ Switchroot Android 14/15 Wiki는 Android 14를 LineageOS 21, Android 15를 Linea
 공식 문서에서 커널·DT·펌웨어의 소스 저장소 경로와 manifest 프로젝트의 존재까지는 식별했다. 그러나 Android 14/15의 정확한 pinned commit, V2 전용 DT overlay, 개별 드라이버-펌웨어 매핑은 아직 확인되지 않았다.
 
 이 문서는 공개 소스의 구조를 조사하는 문서이며, 순정·무모드칩 Switch V2에서 SD 카드만으로 Android를 시작할 수 있는 경로를 입증하지 않는다. 보안 우회, 부트 체인 변경, 파티션 변경 또는 실기기 설치 절차는 다루지 않는다.
+
+## 7. 현재 LineageOS 공식 nx_tab V2 문서와 빌드 요구사항
+
+2026-12-27 확인 기준, LineageOS Wiki에는 Nintendo Switch v2 [Tablet]의 별도 `variant2` 문서가 존재한다.
+
+- 기기 코드명: `nx_tab`
+- V2 SKU: `modin`
+- 현재 버전: LineageOS 22.2 (Android 15)
+- 이전 버전: LineageOS 21 (Android 14), 22.1
+- 커널 계열: 4.9
+- SoC: NVIDIA Tegra X1+ (T210B01)
+- 공식 빌드 가이드의 브랜치: `lineage-22.2`
+- 빌드 타깃: `nx_tab`
+
+공식 빌드 가이드는 LineageOS 21 이상에서 RAM 64 GB 이상과 저장공간 400 GB 이상을 권장 요구사항으로 기재한다. 이는 일반적인 Android 앱 개발 요구사항이 아니라 전체 LineageOS OS 소스를 동기화하고 빌드하는 요구사항이다.
+
+사용자가 이전에 제공한 개발용 Samsung Notebook 9 사양(Windows 10 64-bit, RAM 4 GB, 내부 C: 여유 약 24.7 GB)은 이 전체 OS 빌드 요구사항에 크게 못 미친다. 따라서 해당 노트북에서 전체 Android 15 빌드를 시도하는 것은 현실적인 경로가 아니다. SD 카드의 여유 공간만으로 RAM 부족을 해결할 수 없고, 외장 이동식 exFAT 카드에서 전체 소스 빌드를 하는 것도 권장하지 않는다. 현재 노트북은 문서 조사, 작은 호스트 도구, 파일 검증 용도로 한정하는 것이 적절하다.
+
+### V2 부팅 전제조건의 공식 문서 확인
+
+LineageOS의 V2 설치 문서는 다음 사항을 명시한다.
+
+- HAC-001(-01) 등 비취약 V2는 RCM jig/Fusee 방식의 Configuration 1이 대상이 아니다.
+- V2 설치를 위한 Configuration 2는 하드웨어 개조(일반적으로 modchip)된 Switch를 요구하며, Hekate는 modchip에 의해 로드되어야 한다.
+- LineageOS 기기 정보 페이지도 공식 부트로더 잠금 해제 방법이 없고, 설치에는 잠금 해제된 부트로더가 필요하다고 경고한다.
+
+따라서 현재 사용자의 순정 V2·모드칩 없음 조건에서는, Android 15의 V2 지원과 별개로 공식 문서가 제시하는 부팅 진입 조건을 충족하지 못한다. 이 점은 SD 카드 파일 구성이나 커널 소스 분석만으로 해결되지 않는다.
+
+참고:
+- V2 기기 정보: https://lineageos.github.io/lineage_wiki/devices/nx_tab/variant2/
+- V2 빌드 가이드: https://lineageos.github.io/lineage_wiki/devices/nx_tab/build/variant2/
+- V2 설치 전제조건: https://lineageos.github.io/lineage_wiki/devices/nx_tab/install/variant2/
+- Switchroot Android 14/15 지원 개요: https://wiki.switchroot.org/wiki/android/android-14-15
+
+이 내용은 공식 지원·빌드 문서의 정리이며, 설치를 수행하거나 보안 제한을 우회하라는 안내가 아니다.
